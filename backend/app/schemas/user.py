@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, EmailStr
 
 class UserOut(BaseModel):
     id: int
@@ -9,3 +9,12 @@ class UserOut(BaseModel):
     specialization: str | None
 
     model_config = ConfigDict(from_attributes=True)
+
+
+
+class DoctorCreate(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8)
+    full_name: str
+    phone: str
+    specialization: str = Field(min_length=2, max_length=100)
