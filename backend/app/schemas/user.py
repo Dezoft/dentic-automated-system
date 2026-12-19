@@ -27,3 +27,12 @@ class DoctorShort(BaseModel):
     specialization: str | None
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class PatientShort(BaseModel):
+    id: int
+    full_name: str
+    phone: str
+
+    model_config=ConfigDict(from_attributes=True)
+
