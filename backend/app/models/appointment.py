@@ -17,6 +17,7 @@ class Appointment(Base):
     status: Mapped[str] = mapped_column(String(20), default="scheduled")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
+    visit_record: Mapped["VisitRecord | None"] = relationship(back_populates="appointment")
     patient: Mapped["User"] = relationship(foreign_keys=[patient_id])
     doctor: Mapped["User"] = relationship(foreign_keys=[doctor_id])
 

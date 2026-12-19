@@ -19,4 +19,4 @@ class VisitRecord(Base):
     recommendations: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
-    appointment: Mapped["Appointment"] = relationship(foreign_keys=[appointment_id])
+    appointment: Mapped["Appointment"] = relationship(foreign_keys=[appointment_id], back_populates="visit_record")

@@ -3,7 +3,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime
 
 from app.schemas.user import DoctorShort, PatientShort
-
+from app.schemas.visit_record import VisitRecordOut
 
 class AppointmentCreate(BaseModel):
     doctor_id: int
@@ -19,6 +19,7 @@ class AppointmentOut(BaseModel):
     starts_at: datetime
     service: str
     status: str
+    visit_record: VisitRecordOut | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
