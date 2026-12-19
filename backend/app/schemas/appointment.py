@@ -30,3 +30,14 @@ class DoctorAppointmentOut(BaseModel):
     service: str
     status: str
     patient: PatientShort
+
+
+class AdminAppointmentsOut(BaseModel):
+    id: int
+    starts_at: datetime
+    service: str
+    status: str
+    patient: PatientShort
+    doctor: DoctorShort
+
+    model_config=ConfigDict(from_attributes=True)

@@ -12,11 +12,11 @@ from app.models.user import User
 from app.schemas.user import UserOut
 from app.schemas.appointment import AppointmentCreate, AppointmentOut
 from app.models.appointment import Appointment
-
+from app.schemas.user import DoctorShort
 
 router = APIRouter(tags=["patient"])
 
-@router.get("/doctors", response_model=list[UserOut])
+@router.get("/doctors", response_model=list[DoctorShort])
 def get_all_doctors(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     doctors = db.scalars(select(User).where(User.role == "doctor", User.is_active)).all()
     return doctors
