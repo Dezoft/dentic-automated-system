@@ -18,3 +18,12 @@ class DoctorCreate(BaseModel):
     full_name: str
     phone: str
     specialization: str = Field(min_length=2, max_length=100)
+
+
+
+class DoctorShort(BaseModel):
+    id: int
+    full_name: str
+    specialization: str | None
+
+    model_config = ConfigDict(from_attributes=True)

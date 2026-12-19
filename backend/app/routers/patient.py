@@ -22,6 +22,7 @@ def get_all_doctors(user: User = Depends(get_current_user), db: Session = Depend
     return doctors
 
 
+
 @router.post("/appointments", response_model=AppointmentOut, status_code=201)
 def create_appointment(data: AppointmentCreate, patient: User = Depends(require_role("patient")), db: Session = Depends(get_db)):
     doctor = db.get(User, data.doctor_id)
@@ -61,3 +62,8 @@ def create_appointment(data: AppointmentCreate, patient: User = Depends(require_
     db.refresh(appointment)
     return appointment
     
+
+@router.get("/appointments/my", response_model=list[AppointmentOut])
+def get_my_appointments(patient: User = Depends(require_role("patient")), db: Session = Depends(get_db)):
+    appointments = db.scalars(select(Appointment).where(Appointment.patient_id == patient.id).order_by(Appointment.starts_at)).all()
+    return appointments
