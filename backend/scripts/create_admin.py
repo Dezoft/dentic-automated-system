@@ -21,6 +21,7 @@ def main():
         if existing:
             print("Такой email уже есть")
             sys.exit()
+            
         user = User(
             email = admin_email,
             password_hash = hash_password(admin_password),
