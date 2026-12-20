@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запись на приём — Клиника</title>
+  <meta name="description" content="Онлайн-запись на приём в стоматологию: выберите услугу, врача и время.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/cabinet.css">
+</head>
+<body data-require-role="patient">
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="../index.html">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b6e6d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5C10.5 4 6 3.5 5 7c-.8 2.8 1 5 1 8 0 3 1 6 2.5 6s1.5-4 3.5-4 2 4 3.5 4S18 18 18 15c0-3 1.8-5.2 1-8-1-3.5-5.5-3-7-1.5z"/></svg>
+        <span>Клиника</span>
+      </a>
+      <nav class="nav" aria-label="Кабинет пациента">
+        <a href="booking.html" aria-current="page">Записаться</a>
+        <a href="cabinet.html">Мои записи</a>
+      </nav>
+      <div class="header__actions">
+        <span class="muted" id="user-name"></span>
+        <button class="btn btn--outline btn--sm" type="button" id="logout-btn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="booking-head">
+      <a class="booking-head__back" href="cabinet.html">← Мои записи</a>
+      <h1>Запись на приём</h1>
+      <p>Выберите услугу, врача и время. Запись появится в вашем кабинете сразу.</p>
+    </div>
+
+    <div class="booking">
+
+      <div class="booking__panel">
+
+        <form class="form" id="booking-form" novalidate>
+
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="service">Услуга</label>
+              <select class="input" id="service" name="service">
+                <option>Консультация</option>
+                <option>Лечение кариеса</option>
+                <option>Профессиональная гигиена</option>
+                <option>Имплантация</option>
+                <option>Протезирование</option>
+                <option>Брекеты и элайнеры</option>
+                <option>Детская стоматология</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="doctor">Врач</label>
+              <select class="input" id="doctor" name="doctor" required>
+                <option value="" disabled selected>Загрузка списка врачей…</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field field--narrow">
+            <label class="field__label" for="date">Дата</label>
+            <input class="input" type="date" id="date" name="date" required>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field__label">Время</legend>
+            <div class="slots">
+              <label class="slot"><input type="radio" name="time" value="09:00"><span>09:00</span></label>
+              <label class="slot"><input type="radio" name="time" value="10:00"><span>10:00</span></label>
+              <label class="slot"><input type="radio" name="time" value="11:00" checked><span>11:00</span></label>
+              <label class="slot"><input type="radio" name="time" value="12:30"><span>12:30</span></label>
+              <label class="slot"><input type="radio" name="time" value="14:00"><span>14:00</span></label>
+              <label class="slot"><input type="radio" name="time" value="15:30"><span>15:30</span></label>
+              <label class="slot"><input type="radio" name="time" value="17:00"><span>17:00</span></label>
+              <label class="slot"><input type="radio" name="time" value="18:30"><span>18:30</span></label>
+            </div>
+            <span class="field__hint">Если время уже занято, мы сообщим об этом, и вы сможете выбрать другое.</span>
+          </fieldset>
+
+          <div class="alert" id="form-error" role="alert" hidden></div>
+
+          <button class="btn btn--primary btn--submit" type="submit">Записаться</button>
+
+        </form>
+
+        <div class="done" id="booking-done" hidden>
+          <div class="done__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b6e6d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2>Запись создана</h2>
+          <p class="muted" id="done-text"></p>
+          <p>Заключение и рекомендации врача появятся в вашем кабинете после приёма.</p>
+          <div class="done__actions">
+            <a class="btn btn--primary btn--sm" href="cabinet.html">Мои записи</a>
+            <button class="btn btn--outline btn--sm" type="button" id="booking-reset">Записаться ещё раз</button>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="booking__aside">
+        <section class="summary" aria-live="polite">
+          <h2>Ваша запись</h2>
+          <dl>
+            <div><dt>Услуга</dt><dd id="sum-service">Консультация</dd></div>
+            <div><dt>Врач</dt><dd id="sum-doctor">не выбран</dd></div>
+            <div><dt>Дата и время</dt><dd id="sum-when">дата не выбрана, 11:00</dd></div>
+          </dl>
+        </section>
+        <section class="info-card">
+          <h2>Как всё пройдёт</h2>
+          <p>Осмотр, план лечения и точная стоимость до начала работы. Адрес: [АДРЕС КЛИНИКИ], [ГОРОД].</p>
+        </section>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <footer class="footer footer--slim">
+    <div class="container footer__inner">
+      <span>[АДРЕС КЛИНИКИ], [ГОРОД]</span>
+      <span>Пн–Сб [ЧАСЫ РАБОТЫ]</span>
+      <a href="tel:+70000000000">[ТЕЛЕФОН]</a>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/booking.js"></script>
+</body>
+</html>
