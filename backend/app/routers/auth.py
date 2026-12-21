@@ -15,8 +15,8 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 @router.post("/register", response_model=UserOut, status_code=201)
 def register(data: RegisterIn, db: Session = Depends(get_db)):
-    exicting = db.scalar(select(User).where(User.email == data.email))
-    if exicting:
+    existing = db.scalar(select(User).where(User.email == data.email))
+    if existing:
         raise HTTPException(status_code=409, detail="Email уже зарегистрирован")
 
     user = User(

@@ -32,6 +32,8 @@ class DoctorAppointmentOut(BaseModel):
     patient: PatientShort
 
 
+    model_config = ConfigDict(from_attributes=True)
+
 class AdminAppointmentsOut(BaseModel):
     id: int
     starts_at: datetime
