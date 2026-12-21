@@ -6,7 +6,7 @@
   <title>Клиника — Администрирование</title>
   <link rel="stylesheet" href="../css/styles.css" />
 </head>
-<body>
+<body data-require-role="admin">
   <header class="admin-topbar">
     <a class="logo" href="/">Клиника</a>
     <div class="admin-user">
@@ -128,7 +128,8 @@
     </main>
   </div>
 
-  <script>
-  </script>
-</body>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body >
 </html>
