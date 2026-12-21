@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Клиника — Администрирование</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="admin-topbar">
+    <a class="logo" href="/">Клиника</a>
+    <div class="admin-user">
+      <span id="admin-name">[Имя Фамилия]</span>
+      <span class="admin-role">Администратор</span>
+      <button class="btn btn--sm btn--outline" id="logout-btn" type="button">Выйти</button>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Навигация администратора">
+      <button class="admin-nav__item is-active" data-tab="appointments" type="button">Записи</button>
+      <button class="admin-nav__item" data-tab="doctors" type="button">Врачи</button>
+    </aside>
+
+    <main class="admin-main">
+      <section id="tab-appointments" class="tab-panel">
+        <div class="admin-head">
+          <h1>Записи</h1>
+          <button class="btn btn--sm btn--outline" id="refresh-appointments" type="button">Обновить</button>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-filters">
+            <div class="field">
+              <label class="field__label" for="filter-patient">Поиск по пациенту</label>
+              <input class="input" id="filter-patient" type="search" placeholder="Имя, email или ID" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="filter-date">Дата</label>
+              <input class="input" id="filter-date" type="date" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="filter-doctor">Врач</label>
+              <select class="input" id="filter-doctor">
+                <option value="">Все врачи</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-chips" id="status-chips">
+            <button class="admin-chip is-active" data-status="" type="button">Все</button>
+            <button class="admin-chip" data-status="scheduled" type="button">Запланированы</button>
+            <button class="admin-chip" data-status="completed" type="button">Завершены</button>
+            <button class="admin-chip" data-status="cancelled" type="button">Отменены</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Дата и время</th>
+                  <th>Пациент</th>
+                  <th>Врач</th>
+                  <th>Услуга</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody id="appointments-tbody">
+                <tr>
+                  <td colspan="6" class="muted">Загрузка записей из /admin/appointments…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="admin-count" id="appointments-count"></p>
+        </div>
+      </section>
+      <section id="tab-doctors" class="tab-panel" hidden>
+        <div class="admin-head">
+          <h1>Врачи</h1>
+        </div>
+
+        <div class="admin-grid">
+          <div class="admin-card">
+            <h2>Список врачей</h2>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Врач</th>
+                    <th>Специализация</th>
+                  </tr>
+                </thead>
+                <tbody id="doctors-tbody">
+                  <tr>
+                    <td colspan="2" class="muted">Загрузка из /doctors…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h2>Добавить врача</h2>
+            <form class="admin-form" id="create-doctor-form">
+              <div class="field">
+                <label class="field__label" for="doc-name">ФИО</label>
+                <input class="input" id="doc-name" name="full_name" type="text" required placeholder="Иванов Иван Иванович" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="doc-spec">Специализация</label>
+                <input class="input" id="doc-spec" name="specialization" type="text" required placeholder="терапевт" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="doc-email">Email (логин)</label>
+                <input class="input" id="doc-email" name="email" type="email" required placeholder="doctor@clinic.ru" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="doc-password">Временный пароль</label>
+                <input class="input" id="doc-password" name="password" type="password" required minlength="8" placeholder="Не короче 8 символов" />
+              </div>
+              <button class="btn btn--primary btn--block" type="submit">Создать аккаунт врача</button>
+              <div class="admin-notice" id="doctor-notice" role="status" hidden></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+  </script>
+</body>
+</html>
