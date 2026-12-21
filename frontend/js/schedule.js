@@ -18,6 +18,18 @@
     });
   }
 
+  function setAlert(el, message) {
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = message;
+  }
+
+  function clearAlert(el) {
+    if (!el) return;
+    el.hidden = true;
+    el.textContent = "";
+  }
+
   document.addEventListener("DOMContentLoaded", async () => {
     if (window.__authReady) {
       const user = await window.__authReady;
@@ -30,31 +42,47 @@
     const errorEl = document.getElementById("page-error");
 
     const dialog = document.getElementById("record-dialog");
-    const form = document.getElementById("record-form");
+    const recordForm = document.getElementById("record-form");
     const recordFor = document.getElementById("record-for");
     const recordError = document.getElementById("record-error");
-    const cancelBtn = document.getElementById("record-cancel");
+    const recordCancel = document.getElementById("record-cancel");
+    const submitBtn = recordForm?.querySelector("button[type='submit']");
+
     if (!list || !tpl) return;
 
     let activeAppointmentId = null;
 
-    const closeDialog = () => {
-      activeAppointmentId = null;
-      if (recordError) {
-        recordError.hidden = true;
-        recordError.textContent = "";
+    const openRecordDialog = (item) => {
+      if (!dialog || !recordForm) return;
+      activeAppointmentId = item.id;
+      recordForm.reset();
+      clearAlert(recordError);
+
+      if (recordFor) {
+        const patientName = item.patient?.full_name || "Пациент";
+        recordFor.textContent = `${patientName} • ${item.service || "Приём"} • ${formatDateTime(item.starts_at)}`;
       }
-      dialog?.close?.();
+
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
     };
 
-    cancelBtn?.addEventListener("click", closeDialog);
+    const closeRecordDialog = () => {
+      activeAppointmentId = null;
+      if (!dialog) return;
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    };
 
-    const load = async () => {
+    recordCancel?.addEventListener("click", closeRecordDialog);
+
+    const loadAppointments = async () => {
+      clearAlert(errorEl);
       try {
         const items = await apiFetch("/doctor/appointments");
         list.innerHTML = "";
 
-        if (!items.length) {
+        if (!Array.isArray(items) || !items.length) {
           if (emptyEl) emptyEl.hidden = false;
           return;
         }
@@ -67,9 +95,8 @@
             if (el) el.textContent = val;
           };
 
-          const patientName = item.patient?.full_name || "Пациент";
           setField("service", item.service || "Приём");
-          setField("patient", patientName);
+          setField("patient", item.patient?.full_name || "Пациент");
           setField("when", formatDateTime(item.starts_at));
 
           const statusEl = node.querySelector('[data-field="status"]');
@@ -79,97 +106,70 @@
           }
 
           const recordBox = node.querySelector('[data-field="record"]');
+          const writeBtn = node.querySelector('[data-action="write-record"]');
           const rec = item.visit_record;
+
           if (recordBox && rec) {
             recordBox.hidden = false;
             setField("readings", rec.readings || "—");
             setField("diagnosis", rec.diagnosis || "—");
             setField("recommendations", rec.recommendations || "—");
-          }
-
-          const actionBtn = node.querySelector('[data-action="write-record"]');
-          if (actionBtn) {
-            actionBtn.disabled = item.status === "cancelled" || Boolean(rec);
-            if (rec) actionBtn.textContent = "Заключение внесено";
-
-            actionBtn.addEventListener("click", () => {
-              activeAppointmentId = item.id;
-              form?.reset();
-              if (recordError) {
-                recordError.hidden = true;
-                recordError.textContent = "";
-              }
-              if (recordFor) {
-                recordFor.textContent = `${patientName} — ${item.service} (${formatDateTime(item.starts_at)})`;
-              }
-              dialog?.showModal?.();
-            });
+            if (writeBtn) writeBtn.hidden = true;
+          } else if (writeBtn) {
+            if (item.status === "cancelled") {
+              writeBtn.hidden = true;
+            } else {
+              writeBtn.addEventListener("click", () => openRecordDialog(item));
+            }
           }
 
           list.appendChild(node);
         }
       } catch (err) {
-        if (errorEl) {
-          errorEl.hidden = false;
-          errorEl.textContent = err.message || "Не удалось загрузить расписание.";
-        }
+        setAlert(errorEl, err.message || "Не удалось загрузить приёмы.");
       }
     };
 
-    if (form && dialog) {
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!activeAppointmentId) return;
+    recordForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeAppointmentId) return;
+      clearAlert(recordError);
 
-        if (recordError) {
-          recordError.hidden = true;
-          recordError.textContent = "";
-        }
+      const data = new FormData(recordForm);
+      const payload = {
+        readings: String(data.get("readings") || "").trim(),
+        diagnosis: String(data.get("diagnosis") || "").trim(),
+        recommendations: String(data.get("recommendations") || "").trim(),
+      };
 
-        const data = new FormData(form);
-        const readings = String(data.get("readings") || "").trim();
-        if (!readings) {
-          if (recordError) {
-            recordError.hidden = false;
-            recordError.textContent = "Заполните поле «Показания».";
-          }
-          return;
-        }
+      if (!payload.readings) {
+        setAlert(recordError, "Заполните поле «Показания».");
+        return;
+      }
 
-        const payload = {
-          readings,
-          diagnosis: String(data.get("diagnosis") || "").trim() || null,
-          recommendations: String(data.get("recommendations") || "").trim() || null,
-        };
+      const origText = submitBtn?.textContent;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Сохраняем...";
+      }
 
-        const submitBtn = form.querySelector("button[type='submit']");
-        const origText = submitBtn?.textContent;
+      try {
+        await apiFetch(`/doctor/appointments/${activeAppointmentId}/record`, {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        closeRecordDialog();
+        await loadAppointments();
+      } catch (err) {
+        setAlert(recordError, err.message || "Не удалось сохранить заключение.");
+      } finally {
         if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = "Сохраняем...";
+          submitBtn.disabled = false;
+          submitBtn.textContent = origText;
         }
+      }
+    });
 
-        try {
-          await apiFetch(`/doctor/appointments/${activeAppointmentId}/record`, {
-            method: "POST",
-            body: JSON.stringify(payload),
-          });
-          closeDialog();
-          await load();
-        } catch (err) {
-          if (recordError) {
-            recordError.hidden = false;
-            recordError.textContent = err.message || "Не удалось сохранить заключение.";
-          }
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = origText;
-          }
-        }
-      });
-    }
-
-    await load();
+    await loadAppointments();
   });
 })();

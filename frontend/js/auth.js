@@ -1,4 +1,6 @@
 (() => {
+  const SCRIPT_SRC = document.currentScript?.src || "";
+
   const ROLE_HOME = {
     patient: "patient/cabinet.html",
     doctor: "doctor/schedule.html",
@@ -6,8 +8,12 @@
   };
 
   function frontendRootUrl() {
-    const src = document.currentScript?.src;
-    if (src) return new URL("../", src).href;
+    if (SCRIPT_SRC) return new URL("../", SCRIPT_SRC).href;
+    const { origin, pathname } = window.location;
+    const idx = pathname.indexOf("/frontend/");
+    if (idx !== -1) {
+      return `${origin}${pathname.slice(0, idx + "/frontend/".length)}`;
+    }
     return new URL("./", window.location.href).href;
   }
 
@@ -30,11 +36,15 @@
   }
 
   async function fetchCurrentUser() {
-    if (!getStoredToken() || typeof apiFetch !== "function") return null;
+    if (!getStoredToken() || typeof apiFetch !== "function") {
+      return { user: null, unauthorized: true };
+    }
     try {
-      return await apiFetch("/auth/me");
-    } catch {
-      return null;
+      const user = await apiFetch("/auth/me");
+      return { user, unauthorized: false };
+    } catch (err) {
+      const isUnauthorized = err?.status === 401 || /401|unauthorized|не авториз/i.test(String(err?.message || ""));
+      return { user: null, unauthorized: isUnauthorized };
     }
   }
 
@@ -69,14 +79,23 @@
     navLogin.href = resolveUrl(ROLE_HOME[user.role] || "patient/cabinet.html");
   }
 
+  function isAuthPage() {
+    return Boolean(
+      document.getElementById("login-form") ||
+      document.getElementById("register-form")
+    );
+  }
+
   async function guardRole() {
     const requiredRole = document.body?.dataset?.requireRole;
-    const user = await fetchCurrentUser();
+    const { user, unauthorized } = await fetchCurrentUser();
 
     if (requiredRole) {
       if (!user) {
-        clearSession();
-        window.location.href = resolveUrl("login.html");
+        if (unauthorized) {
+          clearSession();
+          window.location.href = resolveUrl("login.html");
+        }
         return null;
       }
       if (user.role !== requiredRole) {
@@ -84,6 +103,9 @@
         return null;
       }
       applyUserLabels(user);
+    } else if (isAuthPage() && user) {
+      window.location.href = resolveUrl(ROLE_HOME[user.role] || "patient/cabinet.html");
+      return user;
     } else {
       updateNavLogin(user);
     }
@@ -95,9 +117,10 @@
   window.AuthHelper = {
     ROLE_HOME,
     resolveUrl,
+    getStoredToken,
     setStoredToken,
     clearSession,
-    fetchCurrentUser,
+    fetchCurrentUser: async () => (await fetchCurrentUser()).user,
   };
 
   document.addEventListener("DOMContentLoaded", () => {
