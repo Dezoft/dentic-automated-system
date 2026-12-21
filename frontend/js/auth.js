@@ -8,6 +8,7 @@
   };
 
   function frontendRootUrl() {
+    if (window.FRONTEND_ROOT) return window.FRONTEND_ROOT;
     if (SCRIPT_SRC) return new URL("../", SCRIPT_SRC).href;
     const { origin, pathname } = window.location;
     const idx = pathname.indexOf("/frontend/");
@@ -43,7 +44,8 @@
       const user = await apiFetch("/auth/me");
       return { user, unauthorized: false };
     } catch (err) {
-      const isUnauthorized = err?.status === 401 || /401|unauthorized|не авториз/i.test(String(err?.message || ""));
+      const isUnauthorized =
+        err?.status === 401 || /401|unauthorized|не авториз/i.test(String(err?.message || ""));
       return { user: null, unauthorized: isUnauthorized };
     }
   }
@@ -94,7 +96,10 @@
       if (!user) {
         if (unauthorized) {
           clearSession();
-          window.location.href = resolveUrl("login.html");
+          const loginUrl = resolveUrl("login.html");
+          if (window.location.href !== loginUrl) {
+            window.location.href = loginUrl;
+          }
         }
         return null;
       }
