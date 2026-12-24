@@ -116,7 +116,7 @@
             setField("recommendations", rec.recommendations || "—");
             if (writeBtn) writeBtn.hidden = true;
           } else if (writeBtn) {
-            if (item.status === "cancelled") {
+            if (item.status === "cancelled" || item.status === "completed") {
               writeBtn.hidden = true;
             } else {
               writeBtn.addEventListener("click", () => openRecordDialog(item));

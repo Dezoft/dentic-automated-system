@@ -27,7 +27,7 @@ def upgrade() -> None:
     sa.Column('password_hash', sa.String(length=255), nullable=False),
     sa.Column('role', sa.String(length=20), nullable=False),
     sa.Column('full_name', sa.String(length=150), nullable=False),
-    sa.Column('phone', sa.String(length=30), nullable=False),
+    sa.Column('phone', sa.String(length=30), nullable=True),
     sa.Column('specialization', sa.String(length=100), nullable=True),
     sa.Column('is_active', sa.Boolean(), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
