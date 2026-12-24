@@ -1196,3 +1196,24 @@ summary:focus-visible {
     padding: 20px;
   }
 }
+
+.doctor__photo,
+.doctor-feature__img {
+  width: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  background: var(--accent-soft);
+  border: 1.5px dashed #7fb5b0;
+}
+
+.doctor__photo {
+  height: 500px;
+  border-radius: var(--radius-md);
+}
+
+.doctor-feature__img {
+  flex: 0 1 320px;
+  height: 320px;
+  border-radius: 24px;
+}

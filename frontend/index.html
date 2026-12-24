@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Клиника — стоматология в [ГОРОД]</title>
+  <title>Shpazt — стоматология в Чите</title>
   <meta name="description" content="Лечение зубов с понятным планом и точной ценой до начала работы. Запись онлайн.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +14,9 @@
 
   <div class="topbar">
     <div class="container topbar__inner">
-      <span>[АДРЕС КЛИНИКИ], [ГОРОД]</span>
-      <span>Пн–Сб [ЧАСЫ РАБОТЫ]</span>
-      <a href="tel:+70000000000">[ТЕЛЕФОН]</a>
+      <span>ул. Бутина, 2, Чита</span>
+      <span>Пн–Сб 08:00–18:00</span>
+      <a href="tel:+79412281337">+7 (941) 228-13-37</a>
     </div>
   </div>
 
@@ -24,7 +24,7 @@
     <div class="container header__inner">
       <a class="logo" href="index.html">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b6e6d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5C10.5 4 6 3.5 5 7c-.8 2.8 1 5 1 8 0 3 1 6 2.5 6s1.5-4 3.5-4 2 4 3.5 4S18 18 18 15c0-3 1.8-5.2 1-8-1-3.5-5.5-3-7-1.5z"/></svg>
-        <span>Клиника</span>
+        <span>Shpazt</span>
       </a>
       <nav class="nav" aria-label="Основная навигация">
         <a href="#services">Услуги</a>
@@ -44,27 +44,25 @@
 
     <section class="container hero">
       <div class="hero__text">
-        <span class="badge">Первая консультация: [УСЛОВИЯ]</span>
+        <span class="badge">Первая консультация: бесплатно при лечении</span>
         <h1>Лечим зубы спокойно и без сюрпризов в цене</h1>
         <p>Осмотр, понятный план лечения и точная стоимость до начала работы. Запишитесь онлайн за пару минут.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="patient/booking.html">Записаться онлайн</a>
-          <a class="btn btn--outline" href="tel:+70000000000">Позвонить [ТЕЛЕФОН]</a>
+          <a class="btn btn--outline" href="tel:+79412281337">Позвонить +7 (941) 228-13-37</a>
         </div>
         <span class="hero__note">Администратор подтвердит запись по SMS или звонком</span>
       </div>
-      <!-- Замените блок на <img src="..." alt="..."> -->
       <div class="placeholder placeholder--hero">
-        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0b5453" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5C10.5 4 6 3.5 5 7c-.8 2.8 1 5 1 8 0 3 1 6 2.5 6s1.5-4 3.5-4 2 4 3.5 4S18 18 18 15c0-3 1.8-5.2 1-8-1-3.5-5.5-3-7-1.5z"/></svg>
-        <span>[Фото клиники или врача]</span>
+        <img class="doctor__photo" src="assets/stomat.png">
       </div>
     </section>
 
     <section class="container stats" aria-label="Клиника в цифрах">
-      <div class="stat"><div class="stat__num">[N]</div><div class="muted">лет работы клиники</div></div>
-      <div class="stat"><div class="stat__num">[N]</div><div class="muted">врачей в команде</div></div>
-      <div class="stat"><div class="stat__num">[N]</div><div class="muted">пациентов лечились у нас</div></div>
-      <div class="stat"><div class="stat__num">[N] лет</div><div class="muted">гарантия на работы</div></div>
+      <div class="stat"><div class="stat__num">8</div><div class="muted">лет работы клиники</div></div>
+      <div class="stat"><div class="stat__num">12</div><div class="muted">врачей в команде</div></div>
+      <div class="stat"><div class="stat__num">5 400+</div><div class="muted">пациентов лечились у нас</div></div>
+      <div class="stat"><div class="stat__num">2 года</div><div class="muted">гарантия на работы</div></div>
     </section>
 
     <section class="container section" id="services">
@@ -72,36 +70,36 @@
         <h2>Услуги</h2>
         <p class="section__lead">Выберите направление, чтобы увидеть этапы, цены и врача.</p>
       </div>
-      <div class="grid">
-        <a class="card" href="service.html">
+      <div class="grid" id="services-grid">
+        <a class="card" href="service.html?slug=caries">
           <h3>Лечение кариеса</h3>
           <p>Диагностика, лечение и восстановление зуба.</p>
-          <div class="card__foot"><span>от [ЦЕНА] ₽</span><span class="card__more">Подробнее →</span></div>
+          <div class="card__foot"><span>от 3 500 ₽</span><span class="card__more">Подробнее →</span></div>
         </a>
-        <a class="card" href="service.html">
+        <a class="card" href="service.html?slug=hygiene">
           <h3>Профессиональная гигиена</h3>
           <p>Удаление налёта и камня, полировка, рекомендации по уходу.</p>
-          <div class="card__foot"><span>от [ЦЕНА] ₽</span><span class="card__more">Подробнее →</span></div>
+          <div class="card__foot"><span>от 4 200 ₽</span><span class="card__more">Подробнее →</span></div>
         </a>
-        <a class="card" href="service.html">
+        <a class="card" href="service.html?slug=implantation">
           <h3>Имплантация</h3>
           <p>Восстановление утраченных зубов с индивидуальным планом.</p>
-          <div class="card__foot"><span>от [ЦЕНА] ₽</span><span class="card__more">Подробнее →</span></div>
+          <div class="card__foot"><span>от 28 000 ₽</span><span class="card__more">Подробнее →</span></div>
         </a>
-        <a class="card" href="service.html">
+        <a class="card" href="service.html?slug=prosthetics">
           <h3>Протезирование</h3>
           <p>Коронки, виниры и съёмные конструкции.</p>
-          <div class="card__foot"><span>от [ЦЕНА] ₽</span><span class="card__more">Подробнее →</span></div>
+          <div class="card__foot"><span>от 14 000 ₽</span><span class="card__more">Подробнее →</span></div>
         </a>
-        <a class="card" href="service.html">
+        <a class="card" href="service.html?slug=orthodontics">
           <h3>Брекеты и элайнеры</h3>
           <p>Исправление прикуса и выравнивание зубов.</p>
-          <div class="card__foot"><span>от [ЦЕНА] ₽</span><span class="card__more">Подробнее →</span></div>
+          <div class="card__foot"><span>от 45 000 ₽</span><span class="card__more">Подробнее →</span></div>
         </a>
-        <a class="card" href="service.html">
+        <a class="card" href="service.html?slug=pediatric">
           <h3>Детская стоматология</h3>
           <p>Бережный приём и лечение для детей.</p>
-          <div class="card__foot"><span>от [ЦЕНА] ₽</span><span class="card__more">Подробнее →</span></div>
+          <div class="card__foot"><span>от 2 800 ₽</span><span class="card__more">Подробнее →</span></div>
         </a>
       </div>
     </section>
@@ -111,16 +109,16 @@
         <div class="section__head"><h2>Врачи</h2></div>
         <div class="grid">
           <div class="doctor">
-            <div class="placeholder placeholder--photo">[Фото врача]</div>
-            <div><h3>[Имя Фамилия]</h3><div class="muted">Терапевт · стаж [N] лет</div></div>
+            <img class="doctor__photo" src="assets/doctors/docter2.png" alt="Зубов Анна" data-doctor-fallback>
+            <div><h3>Данилио Бурмалдиньо</h3><div class="muted">Терапевт · стаж 9 лет</div></div>
           </div>
           <div class="doctor">
-            <div class="placeholder placeholder--photo">[Фото врача]</div>
-            <div><h3>[Имя Фамилия]</h3><div class="muted">Хирург-имплантолог · стаж [N] лет</div></div>
+            <img class="doctor__photo" src="assets/doctors/docter3.png" alt="Громов Сергей" data-doctor-fallback>
+            <div><h3>Кариесов Вячеслав</h3><div class="muted">Хирург-имплантолог · стаж 12 лет</div></div>
           </div>
           <div class="doctor">
-            <div class="placeholder placeholder--photo">[Фото врача]</div>
-            <div><h3>[Имя Фамилия]</h3><div class="muted">Ортодонт · стаж [N] лет</div></div>
+            <img class="doctor__photo" src="assets/doctors/docter6.png" alt="Белова Мария" data-doctor-fallback>
+            <div><h3>Притыков Никита</h3><div class="muted">Ортодонт · стаж 7 лет</div></div>
           </div>
         </div>
       </div>
@@ -152,16 +150,16 @@
         <div class="section__head"><h2>Отзывы пациентов</h2></div>
         <div class="grid">
           <figure class="review">
-            <blockquote>[Текст отзыва пациента: 2–3 предложения о враче и результате]</blockquote>
-            <figcaption>[Имя], [услуга]</figcaption>
+            <blockquote>Всё объяснили до начала лечения, поставили пломбу без боли и лишних доплат. В кабинете спокойно и аккуратно.</blockquote>
+            <figcaption>Алексей, лечение кариеса</figcaption>
           </figure>
           <figure class="review">
-            <blockquote>[Текст отзыва пациента: 2–3 предложения о враче и результате]</blockquote>
-            <figcaption>[Имя], [услуга]</figcaption>
+            <blockquote>Делала профессиональную гигиену. Врач дал понятные рекомендации по уходу, результат отличный.</blockquote>
+            <figcaption>Екатерина, профессиональная гигиена</figcaption>
           </figure>
           <figure class="review">
-            <blockquote>[Текст отзыва пациента: 2–3 предложения о враче и результате]</blockquote>
-            <figcaption>[Имя], [услуга]</figcaption>
+            <blockquote>Приводила сына на первый осмотр. Врач быстро нашёл общий язык с ребёнком, теперь ходим без страха.</blockquote>
+            <figcaption>Ольга, детская стоматология</figcaption>
           </figure>
         </div>
       </div>
@@ -182,18 +180,20 @@
   <footer class="footer" id="contacts">
     <div class="container footer__inner">
       <div class="footer__info">
-        <div class="footer__title">Клиника</div>
-        <div>[АДРЕС КЛИНИКИ], [ГОРОД]</div>
-        <div>Пн–Сб [ЧАСЫ РАБОТЫ]</div>
-        <a href="tel:+70000000000">[ТЕЛЕФОН]</a>
-        <div class="footer__legal">[ЮР. ЛИЦО, ИНН, номер лицензии]</div>
+        <div class="footer__title">Shpazt</div>
+        <div>ул. Бутина, 2, Чита</div>
+        <div>Пн–Сб 08:00–18:00</div>
+        <a href="tel:+79412281337">+7 (941) 228-13-37</a>
+        <div class="footer__legal">ООО «Шпацт», ИНН 7536000000, лицензия ЛО-75-01-000000</div>
       </div>
       <!-- Вставьте код карты (Яндекс, 2ГИС, Google) -->
-      <div class="footer__map">[Карта проезда]</div>
+      <div class="footer__map">Карта проезда: ул. Бутина, 2, Чита</div>
     </div>
   </footer>
 
   <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/services.js"></script>
 
 </body>
 </html>

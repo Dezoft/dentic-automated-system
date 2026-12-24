@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Имплантация зубов — Клиника</title>
+  <title>Имплантация зубов — Shpazt</title>
   <meta name="description" content="Имплантация зубов: этапы лечения, цены, врач. Запишитесь на консультацию онлайн.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
     <div class="container header__inner">
       <a class="logo" href="index.html">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b6e6d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5C10.5 4 6 3.5 5 7c-.8 2.8 1 5 1 8 0 3 1 6 2.5 6s1.5-4 3.5-4 2 4 3.5 4S18 18 18 15c0-3 1.8-5.2 1-8-1-3.5-5.5-3-7-1.5z"/></svg>
-        <span>Клиника</span>
+        <span>Shpazt</span>
       </a>
       <nav class="nav" aria-label="Основная навигация">
         <a href="index.html#services">Услуги</a>
@@ -35,35 +35,36 @@
   <main>
 
     <div class="container breadcrumbs">
-      <a href="index.html">Главная</a> / <a href="index.html#services">Услуги</a> / <span>Имплантация зубов</span>
+      <a href="index.html">Главная</a> / <a href="index.html#services">Услуги</a> / <span id="service-breadcrumb">Имплантация зубов</span>
     </div>
 
     <section class="container service">
       <div class="service__main">
-        <h1>Имплантация зубов</h1>
-        <p class="service__lead">[Краткое описание услуги: для кого подходит, как клиника подходит к лечению, какие материалы используются]</p>
-        <ul class="tags">
-          <li>[N] визита</li>
-          <li>Гарантия [N] лет</li>
-          <li>Консультация [УСЛОВИЯ]</li>
+        <h1 id="service-title">Имплантация зубов</h1>
+        <p class="service__lead" id="service-lead">Восстановление одного или нескольких утраченных зубов с помощью сертифицированных имплантов. Перед началом работы врач составляет подробный план лечения с точной стоимостью каждого этапа.</p>
+        <ul class="tags" id="service-tags">
+          <li>2–3 визита</li>
+          <li>Гарантия 2 года</li>
+          <li>Консультация бесплатно при лечении</li>
         </ul>
-        <!-- Замените блок на <img src="..." alt="..."> -->
-        <div class="placeholder placeholder--wide">[Фото или схема по услуге]</div>
+        <div id="service-media">
+          <img class="placeholder placeholder--wide" src="assets/implant.png" alt="Схема этапов имплантации" data-doctor-fallback>
+        </div>
       </div>
 
       <aside class="price-card">
         <div class="price-card__label">Стоимость</div>
-        <div class="price-card__price">от [ЦЕНА] ₽</div>
+        <div class="price-card__price" id="service-price">от 28 000 ₽</div>
         <p class="price-card__note">Точную стоимость врач назовёт после осмотра, до начала лечения.</p>
-        <a class="btn btn--primary btn--block" href="patient/booking.html">Записаться на консультацию</a>
-        <a class="btn btn--outline btn--block" href="tel:+70000000000">Позвонить [ТЕЛЕФОН]</a>
+        <a class="btn btn--primary btn--block" id="service-booking-link" href="patient/booking.html">Записаться на консультацию</a>
+        <a class="btn btn--outline btn--block" href="tel:+79412281337">Позвонить +7 (941) 228-13-37</a>
       </aside>
     </section>
 
     <section class="section section--white">
       <div class="container">
         <div class="section__head"><h2 class="h2--md">Этапы лечения</h2></div>
-        <div class="grid">
+        <div class="grid" id="service-steps">
           <div class="step">
             <div class="step__num">1</div>
             <h3>Консультация</h3>
@@ -95,11 +96,11 @@
           <thead>
             <tr><th scope="col">Услуга</th><th scope="col">Срок</th><th scope="col">Стоимость</th></tr>
           </thead>
-          <tbody>
-            <tr><td>[Название услуги]</td><td class="muted">[срок]</td><td>от [ЦЕНА] ₽</td></tr>
-            <tr><td>[Название услуги]</td><td class="muted">[срок]</td><td>от [ЦЕНА] ₽</td></tr>
-            <tr><td>[Название услуги]</td><td class="muted">[срок]</td><td>от [ЦЕНА] ₽</td></tr>
-            <tr><td>[Название услуги]</td><td class="muted">[срок]</td><td>от [ЦЕНА] ₽</td></tr>
+          <tbody id="service-prices-body">
+            <tr><td>Первичная консультация и план лечения</td><td class="muted">30–40 мин</td><td>от 1 000 ₽</td></tr>
+            <tr><td>Установка импланта (под ключ)</td><td class="muted">1 визит</td><td>от 28 000 ₽</td></tr>
+            <tr><td>Установка формирователя десны</td><td class="muted">1 визит</td><td>от 4 500 ₽</td></tr>
+            <tr><td>Коронка на имплант (диоксид циркония)</td><td class="muted">7–10 дней</td><td>от 18 000 ₽</td></tr>
           </tbody>
         </table>
       </div>
@@ -107,12 +108,12 @@
 
     <section class="section section--white">
       <div class="container doctor-feature">
-        <div class="placeholder placeholder--doctor">[Фото врача]</div>
+        <img class="doctor-feature__img" id="service-doctor-photo" src="assets/doctors/docter5.png" alt="Громов Сергей" data-doctor-fallback>
         <div class="doctor-feature__text">
           <div class="price-card__label">Проводит лечение</div>
-          <h2 class="h2--md">[Имя Фамилия]</h2>
-          <div class="doctor-feature__role">Хирург-имплантолог · стаж [N] лет</div>
-          <p>[Образование, специализация, участие в профессиональных сообществах]</p>
+          <h2 class="h2--md" id="service-doctor-name">Громов Сергей</h2>
+          <div class="doctor-feature__role" id="service-doctor-role">Хирург-имплантолог · стаж 12 лет</div>
+          <p id="service-doctor-bio">Специализируется на одномоментной и классической имплантации, костной пластике и сложном удалении зубов. Регулярно проходит повышение квалификации и работает с современными системами имплантов.</p>
           <a class="link-more" href="index.html#doctors">Все врачи →</a>
         </div>
       </div>
@@ -120,22 +121,22 @@
 
     <section class="container section">
       <div class="section__head"><h2 class="h2--md">Частые вопросы</h2></div>
-      <div class="faq">
+      <div class="faq" id="service-faq">
         <details>
-          <summary>[Вопрос пациента: больно ли это?]</summary>
-          <p>[Ответ клиники]</p>
+          <summary>Больно ли ставить имплант?</summary>
+          <p>Процедура проводится под современной местной анестезией и ощущается не сложнее обычного лечения зуба. После приёма врач даёт подробные рекомендации для комфортного восстановления.</p>
         </details>
         <details>
-          <summary>[Вопрос пациента: сколько длится лечение?]</summary>
-          <p>[Ответ клиники]</p>
+          <summary>Сколько длится лечение?</summary>
+          <p>Установка самого импланта занимает около 40–60 минут. Приживление обычно длится от 2 до 4 месяцев, после чего устанавливается постоянная коронка.</p>
         </details>
         <details>
-          <summary>[Вопрос пациента: есть ли противопоказания?]</summary>
-          <p>[Ответ клиники]</p>
+          <summary>Есть ли противопоказания?</summary>
+          <p>Относительные ограничения (например, воспаления в полости рта) устраняются перед процедурой. Точную возможность установки врач определяет после осмотра и снимков.</p>
         </details>
         <details>
-          <summary>[Вопрос пациента: можно ли оплатить в рассрочку?]</summary>
-          <p>[Ответ клиники]</p>
+          <summary>Можно ли оплатить лечение по этапам?</summary>
+          <p>Да, оплата делится по этапам: отдельно хирургический этап и отдельно изготовление и установка коронки после приживления импланта.</p>
         </details>
       </div>
     </section>
@@ -154,11 +155,15 @@
 
   <footer class="footer footer--slim">
     <div class="container footer__inner">
-      <span>[АДРЕС КЛИНИКИ], [ГОРОД]</span>
-      <span>Пн–Сб [ЧАСЫ РАБОТЫ]</span>
-      <a href="tel:+70000000000">[ТЕЛЕФОН]</a>
+      <span>ул. Бутина, 2, Чита</span>
+      <span>Пн–Сб 08:00–18:00</span>
+      <a href="tel:+79412281337">+7 (941) 228-13-37</a>
     </div>
   </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/services.js"></script>
 
 </body>
 </html>
